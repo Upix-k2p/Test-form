@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lufa District Tertiary School Fee Subsidy Application Form </title>
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      background-color: #f9f9fc;
+    }
+    .form-section {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+    }
+    .photo-upload {
+      width: 150px;
+      height: 150px;
+      border: 2px dashed #ccc;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #fdfdfd;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .photo-upload img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .section-title {
+      background: linear-gradient(to right, #28a745, #ffc107, #dc3545);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div style="text-align: right; margin: 20px;">
+  <a href="Admin_Dashboard.html" 
+     class="btn btn-outline-danger btn-sm"
+     style="font-weight: bold;">
+    Admin Dashboard
+  </a>
+</div>
+
+  <div class="container my-5">
+    <h2 class="text-center mb-4 text-success fw-bold">
+      Lufa District Tertiary School Fee Subsidy Application Form - 2026
+    </h2>
+
+    <form id="lufaForm" enctype="multipart/form-data">
+      <!-- Section 1 -->
+      <div class="form-section">
+        <div class="row">
+          <div class="col-md-9">
+            <h5 class="section-title">Section 1: Personal Details</h5>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-control" name="first_name" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Surname</label>
+                <input type="text" class="form-control" name="surname" required />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Date of Birth</label>
+                <input type="date" class="form-control" name="dob" required />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Place of Birth</label>
+                <input type="text" class="form-control" name="pob" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Mobile Number</label>
+                <input type="text" class="form-control" name="mobile" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">LLG</label>
+                 <select class="form-select" name="llg" required>
+                 <option value="">-- Select LLG --</option>
+                 <option value="Yagaria">Yagaria</option>
+                 <option value="Mt Micheal">Mt Micheal</option>
+                 <option value="Unavi">Unavi</option>
+               </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Ward</label>
+                <input type="text" class="form-control" name="ward" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Village</label>
+                <input type="text" class="form-control" name="village" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Current Residence</label>
+                <input type="text" class="form-control" name="current_residence" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Postal Address</label>
+                <input type="text" class="form-control" name="address" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" name="email" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Category</label>
+                <select class="form-select" name="Institution" required>
+                <option value="University">University</option>
+                <option value="College">College</option>
+                <option value="TVET">Technical & Vocational Education</option>
+                <option value="Others"> Others (Includes Students_Studying_Abroad)</option>
+             </select>
+
+
+          <!-- ID Photo Upload -->
+          <div class="col-md-3 text-center">
+            <label class="form-label fw-bold">Upload ID Photo</label>
+            <div class="photo-upload" id="photoBox">
+              <input type="file" name="id_photo" accept="image/*" class="form-control" onchange="previewPhoto(event)" style="display:none;">
+              <span class="text-muted">Click to upload</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2 -->
+      <div class="form-section">
+        <h5 class="section-title">Section 2: School / Institution Attended</h5>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Name of School Attended</label>
+            <input type="text" class="form-control" name="school_name" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Year of Completion</label>
+            <input type="text" class="form-control" name="year_completion" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Attainment</label>
+            <input type="text" class="form-control" name="attainment" />
+          </div>
+
+          <div class="col-md-12">
+            <label class="form-label">Attach Certificates (PDF)</label>
+            <input type="file" name="certificates[]" class="form-control" accept=".pdf" multiple />
+          </div>
+
+          <div class="col-md-12">
+            <label class="form-label">Attach Acceptance Letter or Transcript (PDF)</label>
+            <input type="file" name="acceptance_letter" class="form-control" accept=".pdf" />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Name of Accepted Institution</label>
+            <input type="text" class="form-control" name="accepted_institution" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Program</label>
+            <input type="text" class="form-control" name="program" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Length of Program (Years)</label>
+            <input type="number" class="form-control" name="program_length" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Year of Study</label>
+            <input type="number" class="form-control" name="year_study" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3 -->
+      <div class="form-section">
+        <h5 class="section-title">Section 3: Referees</h5>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <h6>Referee 1: Ward Councilor</h6>
+            <input type="text" class="form-control mb-2" name="ref1_name" placeholder="Name" />
+            <input type="text" class="form-control mb-2" name="ref1_address" placeholder="Address" />
+            <input type="text" class="form-control mb-2" name="ref1_mobile" placeholder="Mobile" />
+            <input type="email" class="form-control" name="ref1_email" placeholder="Email Address" />
+          </div>
+          <div class="col-md-6">
+            <h6>Referee 2: Pastor</h6>
+            <input type="text" class="form-control mb-2" name="ref2_name" placeholder="Name" />
+            <input type="text" class="form-control mb-2" name="ref2_address" placeholder="Address" />
+            <input type="text" class="form-control mb-2" name="ref2_mobile" placeholder="Mobile" />
+            <input type="email" class="form-control" name="ref2_email" placeholder="Email Address" />
+          </div>
+        </div>
+      </div>
+      <!-- Section 4 -->
+      <div class="form-section">
+       <h5 class="section-title">Section 4: Bank Details</h5>
+       <div class="row g-3">
+        <div class="col-md-4">
+         <label class="form-label">Name of Bank</label>
+         <input type="text" class="form-control" name="bank_name" required />
+       </div>
+       <div class="col-md-4">
+         <label class="form-label">Account Name</label>
+         <input type="text" class="form-control" name="account_name" required />
+      </div>
+      <div class="col-md-4">
+         <label class="form-label">Account Number</label>
+         <input type="text" class="form-control" name="account_number" required pattern="\d{6,20}" title="Enter a valid account number" />
+      </div>
+      </div>
+     </div>
+
+      <!-- Section 5-->
+      <div class="form-section">
+        <h5 class="section-title">Section 5: Checklist</h5>
+        <div class="mb-3">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" required />
+            <label class="form-check-label">Copy of School Certificates</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" required />
+            <label class="form-check-label">Proof of Completion / Acceptance Letter / Transcript</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" required />
+            <label class="form-check-label">Birth Certificate or NID</label>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Attach Proof of Non-Refundable Processing Fee (Photo)</label>
+          <input type="file" class="form-control" name="processing_fee_proof" accept="image/*" required />
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button type="submit" class="btn btn-success btn-lg px-5">Submit Application</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    // Initialize Supabase
+    const SUPABASE_URL = "https://https://yyqehczwimxcccmgpmwk.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5cWVoY3p3aW14Y2NjbWdwbXdrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMyNDg5MzMsImV4cCI6MjA3ODgyNDkzM30.R2xdkZqedeuHTejKhw4NGD-g6L24lO538Ni6QwfYfZc";
+    const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // Photo preview
+    const photoBox = document.getElementById("photoBox");
+    const fileInput = photoBox.querySelector("input");
+    photoBox.addEventListener("click", () => fileInput.click());
+    function previewPhoto(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        photoBox.innerHTML = "";
+        photoBox.appendChild(img);
+      }
+    }
+
+    // Form submission
+    document.getElementById("lufaForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+
+      const formData = {
+        first_name: form.first_name.value,
+        surname: form.surname.value,
+        dob: form.dob.value,
+        pob: form.pob.value,
+        llg: form.llg.value,
+        ward: form.ward.value,
+        village: form.village.value,
+        current_residence: form.current_residence.value,
+        address: form.address.value,
+        email: form.email.value,
+        mobile: form.mobile.value,
+        category: form.category.value,
+        school_name: form.school_name.value,
+        year_completion: form.year_completion.value,
+        attainment: form.attainment.value,
+        accepted_institution: form.accepted_institution.value,
+        program: form.program.value,
+        program_length: form.program_length.value,
+        year_study: form.year_study.value,
+        ref1_name: form.ref1_name.value,
+        ref1_address: form.ref1_address.value,
+        ref1_mobile: form.ref1_mobile.value,
+        ref1_email: form.ref1_email.value,
+        ref2_name: form.ref2_name.value,
+        ref2_address: form.ref2_address.value,
+        ref2_mobile: form.ref2_mobile.value,
+        ref2_email: form.ref2_email.value
+      };
+
+      const idPhoto = form.id_photo.files[0];
+      const feeProof = form.processing_fee_proof.files[0];
+
+      let id_photo_url = null;
+      let fee_proof_url = null;
+
+      // Upload ID photo
+      if (idPhoto) {
+        const { data, error } = await supabase.storage.from("student_uploads").upload(`photos/${Date.now()}_${idPhoto.name}`, idPhoto);
+        if (!error) id_photo_url = `${SUPABASE_URL}/storage/v1/object/public/${data.fullPath}`;
+      }
+
+      // Upload proof of fee
+      if (feeProof) {
+        const { data, error } = await supabase.storage.from("student_uploads").upload(`fees/${Date.now()}_${feeProof.name}`, feeProof);
+        if (!error) fee_proof_url = `${SUPABASE_URL}/storage/v1/object/public/${data.fullPath}`;
+      }
+
+      // Insert into Supabase table
+      const { error } = await supabase.from("applications").insert([{ ...formData, id_photo_url, fee_proof_url }]);
+      if (error) {
+        alert("❌ Error submitting application: " + error.message);
+      } else {
+        alert("✅ Application submitted successfully!");
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>
